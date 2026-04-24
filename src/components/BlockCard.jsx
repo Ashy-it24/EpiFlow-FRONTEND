@@ -3,19 +3,19 @@ import StatusBadge from './StatusBadge';
 import { overrideHours } from '../utils/api';
 
 const COMPLEXITY_STYLES = {
-  Simple: 'bg-green-50 text-green-700 border-green-200',
-  Medium: 'bg-blue-50 text-blue-700 border-blue-200',
-  Complex: 'bg-amber-50 text-amber-700 border-amber-200',
-  Critical: 'bg-red-50 text-red-700 border-red-200',
+  Simple: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+  Medium: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+  Complex: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  Critical: 'bg-red-500/10 text-red-400 border-red-500/20',
 };
 
 const STATUS_BORDER = {
-  'Not Started': 'border-l-gray-400',
+  'Not Started': 'border-l-slate-500',
   'In Progress': 'border-l-blue-500',
   DRC: 'border-l-amber-500',
   LVS: 'border-l-orange-500',
   Review: 'border-l-purple-500',
-  Completed: 'border-l-green-500',
+  Completed: 'border-l-emerald-500',
 };
 
 export default function BlockCard({
@@ -48,11 +48,11 @@ export default function BlockCard({
 
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-200 shadow-sm p-4 hover:shadow-md transition-all duration-200 border-l-4 ${STATUS_BORDER[block.currentStage] || 'border-l-gray-300'}`}
+      className={`bg-slate-800/60 rounded-xl border border-white/8 p-4 hover:border-white/15 hover:bg-slate-800/80 transition-all duration-200 border-l-4 ${STATUS_BORDER[block.currentStage] || 'border-l-slate-600'}`}
     >
       {/* Rejected banner */}
       {block.lastRejection && (
-        <div className="mb-3 -mt-1 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-xs text-red-700 font-medium">
+        <div className="mb-3 -mt-1 px-3 py-2 bg-red-500/10 border border-red-500/20 rounded-lg text-xs text-red-400 font-medium">
           <span className="font-bold">Rejected:</span>{' '}
           {block.lastRejection.comment || 'No comment provided'}
         </div>
@@ -60,7 +60,7 @@ export default function BlockCard({
 
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
-        <h3 className="font-bold text-gray-900 text-sm leading-tight">
+        <h3 className="font-semibold text-white text-sm leading-tight">
           {block.blockName}
         </h3>
         <StatusBadge status={block.currentStage} />
@@ -68,10 +68,10 @@ export default function BlockCard({
 
       {/* Tags row */}
       <div className="flex flex-wrap gap-1.5 mb-3">
-        <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-[10px] font-medium rounded-full border border-gray-200">
+        <span className="px-2 py-0.5 bg-slate-700/60 text-slate-400 text-[10px] font-medium rounded-full border border-white/5">
           {block.blockType}
         </span>
-        <span className="px-2 py-0.5 text-gray-500 text-[10px] font-medium">
+        <span className="px-2 py-0.5 text-slate-500 text-[10px] font-medium">
           {block.techNode}
         </span>
         <span
@@ -82,7 +82,7 @@ export default function BlockCard({
       </div>
 
       {/* Hours */}
-      <div className="flex items-center gap-2 mb-3 text-xs text-gray-500">
+      <div className="flex items-center gap-2 mb-3 text-xs text-slate-500">
         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
@@ -92,19 +92,19 @@ export default function BlockCard({
               type="number"
               value={hoursInput}
               onChange={(e) => setHoursInput(e.target.value)}
-              className="w-14 px-1.5 py-0.5 border border-gray-300 rounded text-xs focus:outline-none focus:ring-1 focus:ring-blue-400"
+              className="w-14 px-1.5 py-0.5 bg-slate-700 border border-white/10 rounded text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
               placeholder={String(hours)}
             />
             <button
               onClick={handleOverride}
               disabled={saving}
-              className="text-blue-600 hover:text-blue-800 font-medium cursor-pointer disabled:opacity-50"
+              className="text-blue-400 hover:text-blue-300 font-medium cursor-pointer disabled:opacity-50"
             >
               {saving ? '...' : '✓'}
             </button>
             <button
               onClick={() => setEditingHours(false)}
-              className="text-gray-400 hover:text-gray-600 cursor-pointer"
+              className="text-slate-500 hover:text-slate-300 cursor-pointer"
             >
               ✕
             </button>
@@ -118,7 +118,7 @@ export default function BlockCard({
                   setHoursInput(String(hours));
                   setEditingHours(true);
                 }}
-                className="text-blue-500 hover:underline cursor-pointer ml-1"
+                className="text-blue-400 hover:underline cursor-pointer ml-1"
               >
                 edit
               </button>
@@ -130,25 +130,25 @@ export default function BlockCard({
       {/* Assigned engineer */}
       <div className="mb-3">
         {block.assignedTo ? (
-          <div className="flex items-center gap-1.5 text-xs text-gray-600">
-            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-white text-[8px] font-bold">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white text-[8px] font-bold">
               {block.assignedTo.displayName?.[0] || '?'}
             </div>
-            <span className="font-medium">{block.assignedTo.displayName}</span>
+            <span className="font-medium text-slate-300">{block.assignedTo.displayName}</span>
           </div>
         ) : (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-50 text-red-600 border border-red-200">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/10 text-red-400 border border-red-500/20">
             Unassigned
           </span>
         )}
       </div>
 
       {/* Actions */}
-      <div className="flex flex-wrap gap-2 pt-2 border-t border-gray-100">
+      <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
         {isManager && (
           <button
             onClick={() => onAssign?.(block)}
-            className="text-[11px] font-medium text-blue-600 hover:bg-blue-50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            className="text-[11px] font-medium text-blue-400 hover:bg-blue-500/10 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
           >
             Assign
           </button>
@@ -156,14 +156,14 @@ export default function BlockCard({
         {!isManager && (showAdvance || showSubmitReview) && (
           <button
             onClick={() => onAdvance?.(block)}
-            className="text-[11px] font-medium text-white bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded-lg transition-colors cursor-pointer"
+            className="text-[11px] font-medium text-white bg-blue-600 hover:bg-blue-500 px-3 py-1 rounded-lg transition-colors cursor-pointer"
           >
             {showSubmitReview ? 'Submit for Review' : advanceLabel}
           </button>
         )}
         <button
           onClick={() => onViewHistory?.(block._id)}
-          className="text-[11px] font-medium text-gray-500 hover:bg-gray-100 px-2.5 py-1 rounded-lg transition-colors cursor-pointer ml-auto"
+          className="text-[11px] font-medium text-slate-500 hover:bg-slate-700/60 hover:text-slate-300 px-2.5 py-1 rounded-lg transition-colors cursor-pointer ml-auto"
         >
           History
         </button>

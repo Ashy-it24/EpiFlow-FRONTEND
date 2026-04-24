@@ -84,36 +84,36 @@ export default function ManagerDashboard() {
   };
 
   const TOAST_COLORS = {
-    success: 'bg-green-600',
+    success: 'bg-emerald-600',
     warning: 'bg-amber-500',
     info: 'bg-blue-600',
     error: 'bg-red-600',
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-950">
       <Navbar user={user} onLogout={logout} />
 
       <main className="max-w-[1600px] mx-auto px-6 py-6 space-y-6">
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Total Blocks" value={totalBlocks} color="text-blue-600" />
-          <StatCard label="Completed" value={completed} color="text-green-600" />
+          <StatCard label="Total Blocks" value={totalBlocks} color="text-blue-400" />
+          <StatCard label="Completed" value={completed} color="text-emerald-400" />
           <StatCard
             label="Pending Approvals"
             value={pendingCount}
-            color="text-purple-600"
+            color="text-purple-400"
           />
-          <StatCard label="Total Est. Hours" value={totalHours} color="text-amber-600" />
+          <StatCard label="Total Est. Hours" value={totalHours} color="text-amber-400" />
         </div>
 
         {/* Approvals */}
         {pendingCount > 0 && (
           <section>
-            <h2 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-purple-500" />
+            <h2 className="text-lg font-bold text-white mb-3 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-purple-400" />
               Pending Approvals
-              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">
                 {pendingCount}
               </span>
             </h2>
@@ -129,13 +129,13 @@ export default function ManagerDashboard() {
         {/* Kanban */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
               All Blocks
             </h2>
             <button
               onClick={() => setShowCreate(true)}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl transition-colors cursor-pointer shadow-sm hover:shadow"
+              className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-sm font-semibold rounded-xl transition-all duration-200 cursor-pointer shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30"
             >
               + Create Block
             </button>
@@ -143,7 +143,7 @@ export default function ManagerDashboard() {
 
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="w-8 h-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
             </div>
           ) : (
             <KanbanBoard
@@ -193,24 +193,13 @@ export default function ManagerDashboard() {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`${TOAST_COLORS[toast.type]} text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg animate-slide-in`}
+            className={`${TOAST_COLORS[toast.type]} text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg`}
             style={{ animation: 'slideIn 0.3s ease-out' }}
           >
             {toast.message}
           </div>
         ))}
       </div>
-
-      <style>{`
-        @keyframes slideIn {
-          from { opacity: 0; transform: translateX(100px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes modalIn {
-          from { opacity: 0; transform: scale(0.95); }
-          to { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
     </div>
   );
 }

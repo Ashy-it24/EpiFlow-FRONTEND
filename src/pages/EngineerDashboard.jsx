@@ -76,14 +76,14 @@ export default function EngineerDashboard() {
   };
 
   const TOAST_COLORS = {
-    success: 'bg-green-600',
+    success: 'bg-emerald-600',
     warning: 'bg-amber-500',
     info: 'bg-blue-600',
     error: 'bg-red-600',
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-950">
       <Navbar user={user} onLogout={logout} />
 
       <main className="max-w-[1200px] mx-auto px-6 py-6 space-y-6">
@@ -92,44 +92,44 @@ export default function EngineerDashboard() {
           <StatCard
             label="My Active Blocks"
             value={activeBlocks.length}
-            color="text-blue-600"
+            color="text-blue-400"
           />
           <StatCard
             label="Completed"
             value={completedBlocks.length}
-            color="text-green-600"
+            color="text-emerald-400"
           />
           <StatCard
             label="Hours Logged"
             value={totalHours}
-            color="text-amber-600"
+            color="text-amber-400"
           />
         </div>
 
         {/* My Blocks */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-blue-500" />
+            <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-blue-400" />
               My Assignments
             </h2>
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-1 mb-4 bg-gray-100 rounded-xl p-1 w-fit">
+          <div className="flex gap-1 mb-4 bg-slate-800/60 rounded-xl p-1 w-fit border border-white/5">
             {TABS.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-white text-gray-900 shadow-sm'
-                    : 'text-gray-500 hover:text-gray-700'
+                    ? 'bg-slate-700 text-white shadow-sm'
+                    : 'text-slate-500 hover:text-slate-300'
                 }`}
               >
                 {tab}
                 {tab === 'Active' && (
-                  <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                  <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400">
                     {activeBlocks.length}
                   </span>
                 )}
@@ -140,13 +140,13 @@ export default function EngineerDashboard() {
           {/* Block grid */}
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="w-8 h-8 border-3 border-blue-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredBlocks.length === 0 ? (
-            <div className="bg-white rounded-xl border border-gray-200 p-12 text-center">
-              <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-gray-100 flex items-center justify-center">
+            <div className="bg-slate-900/50 rounded-xl border border-white/5 p-12 text-center">
+              <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-slate-800 flex items-center justify-center">
                 <svg
-                  className="w-6 h-6 text-gray-400"
+                  className="w-6 h-6 text-slate-600"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -159,10 +159,10 @@ export default function EngineerDashboard() {
                   />
                 </svg>
               </div>
-              <p className="text-sm font-medium text-gray-500">
+              <p className="text-sm font-medium text-slate-500">
                 No blocks in this view
               </p>
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 {activeTab === 'Active'
                   ? 'All your blocks are completed!'
                   : activeTab === 'Completed'
@@ -206,17 +206,6 @@ export default function EngineerDashboard() {
           </div>
         ))}
       </div>
-
-      <style>{`
-        @keyframes slideIn {
-          from { opacity: 0; transform: translateX(100px); }
-          to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes modalIn {
-          from { opacity: 0; transform: scale(0.95); }
-          to { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
     </div>
   );
 }

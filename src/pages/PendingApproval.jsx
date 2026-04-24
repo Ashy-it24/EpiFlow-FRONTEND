@@ -4,12 +4,18 @@ export default function PendingApproval() {
   const { user, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-amber-50 to-orange-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 max-w-md w-full text-center">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
+      {/* Ambient orbs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-amber-600/8 blur-[100px]" />
+        <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full bg-orange-600/8 blur-[100px]" />
+      </div>
+
+      <div className="relative bg-slate-900 rounded-2xl border border-white/10 p-8 max-w-md w-full text-center shadow-2xl shadow-black/50">
         {/* Icon */}
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-amber-100 flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-amber-500/15 border border-amber-500/20 flex items-center justify-center">
           <svg
-            className="w-8 h-8 text-amber-600"
+            className="w-8 h-8 text-amber-400"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -17,37 +23,44 @@ export default function PendingApproval() {
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              strokeWidth={2}
+              strokeWidth={1.5}
               d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
         </div>
 
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">
+        <h1 className="text-2xl font-bold text-white mb-2">
           Access Pending
         </h1>
-        <p className="text-sm text-gray-600 mb-6">
-          Your account has been created. Please wait for an admin to assign your
-          role.
+        <p className="text-sm text-slate-400 mb-6 leading-relaxed">
+          Your account has been created successfully. Please wait for an admin to assign your role to get started.
         </p>
 
         {/* User info */}
-        <div className="bg-gray-50 rounded-xl p-4 mb-6 text-left space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-500 w-14">Name</span>
-            <span className="text-sm text-gray-800 font-medium">
+        <div className="bg-slate-800/60 border border-white/8 rounded-xl p-4 mb-6 text-left space-y-3">
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest w-12">Name</span>
+            <span className="text-sm text-white font-medium">
               {user?.displayName}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-gray-500 w-14">Email</span>
-            <span className="text-sm text-gray-800">{user?.email}</span>
+          <div className="h-px bg-white/5" />
+          <div className="flex items-center gap-3">
+            <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest w-12">Email</span>
+            <span className="text-sm text-slate-300">{user?.email}</span>
           </div>
+        </div>
+
+        <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/8 border border-amber-500/15 mb-6">
+          <svg className="w-4 h-4 text-amber-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p className="text-xs text-amber-400">You&apos;ll receive access once an admin reviews your account.</p>
         </div>
 
         <button
           onClick={logout}
-          className="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-xl transition-colors cursor-pointer"
+          className="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-white/8 hover:border-white/15 text-slate-300 text-sm font-medium rounded-xl transition-all cursor-pointer"
         >
           Logout
         </button>
