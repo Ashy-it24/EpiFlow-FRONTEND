@@ -8,7 +8,7 @@ export default function WelcomePage({ onGetStarted }) {
         </svg>
       ),
       title: 'Kanban Workflow',
-      description: 'Visualise every block across 6 IC layout stages — from Not Started to Completed — in a real-time Kanban board.',
+      description: 'Visualize every block across 6 IC layout stages — from Not Started to Completed — in a real-time Kanban board.',
       color: 'from-blue-500 to-cyan-500',
       bg: 'bg-blue-500/10',
       border: 'border-blue-500/20',

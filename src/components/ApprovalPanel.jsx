@@ -81,7 +81,7 @@ export default function ApprovalPanel({ approvals = [], onAction }) {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Rejection reason (required)..."
-                  className="w-full px-3 py-2 bg-red-500/5 border border-red-500/20 rounded-lg text-sm text-white placeholder-red-400/40 focus:outline-none focus:ring-1 focus:ring-red-500/50 resize-none"
+                  className="w-full px-3 py-2 bg-red-500/5 border border-red-500/20 rounded-lg text-sm text-white placeholder-red-300/60 focus:outline-none focus:ring-1 focus:ring-red-500/50 resize-none"
                   rows={2}
                 />
                 <div className="flex gap-2">
