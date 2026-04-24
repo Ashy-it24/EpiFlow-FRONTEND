@@ -56,24 +56,24 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
   };
 
   const inputCls =
-    'w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent transition-all';
+    'w-full px-3 py-2.5 bg-slate-800 border border-white/10 rounded-lg text-sm text-white placeholder-slate-600 focus:outline-none focus:ring-1 focus:ring-blue-500/60 focus:border-blue-500/50 transition-all';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col"
+        className="bg-slate-900 border border-white/10 rounded-2xl shadow-2xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
         style={{ animation: 'modalIn 0.2s ease-out' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <h2 className="font-bold text-gray-900 text-lg">Create New Block</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/8">
+          <h2 className="font-bold text-white text-lg">Create New Block</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-slate-300 transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -83,7 +83,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
           {/* Block name */}
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
               Block Name *
             </label>
             <input
@@ -93,14 +93,14 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
               placeholder="e.g. OTA_v2_core"
             />
             {errors.blockName && (
-              <p className="text-xs text-red-500 mt-1">{errors.blockName}</p>
+              <p className="text-xs text-red-400 mt-1">{errors.blockName}</p>
             )}
           </div>
 
           {/* Type + Tech node */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
                 Block Type
               </label>
               <select className={inputCls} value={form.blockType} onChange={set('blockType')}>
@@ -110,7 +110,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-1">
+              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
                 Tech Node
               </label>
               <select className={inputCls} value={form.techNode} onChange={set('techNode')}>
@@ -123,7 +123,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
 
           {/* Complexity */}
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
               Complexity
             </label>
             <select className={inputCls} value={form.complexity} onChange={set('complexity')}>
@@ -135,7 +135,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
               Description
             </label>
             <textarea
@@ -149,7 +149,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
 
           {/* Area */}
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
               Estimated Area
             </label>
             <input
@@ -162,7 +162,7 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
 
           {/* Engineer */}
           <div>
-            <label className="block text-xs font-medium text-gray-600 mb-1">
+            <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-1.5">
               Assign Engineer (optional)
             </label>
             <select className={inputCls} value={form.assignedTo} onChange={set('assignedTo')}>
@@ -176,27 +176,27 @@ export default function CreateBlockModal({ onClose, onCreated, engineers = [] })
           </div>
 
           {/* Estimated hours display */}
-          <div className="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 flex items-center justify-between">
-            <span className="text-sm text-blue-700 font-medium">
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg px-4 py-3 flex items-center justify-between">
+            <span className="text-sm text-blue-400 font-medium">
               Estimated Hours
             </span>
-            <span className="text-xl font-bold text-blue-700">{estimatedHours} hrs</span>
+            <span className="text-xl font-black text-blue-400">{estimatedHours} hrs</span>
           </div>
         </form>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+        <div className="px-6 py-4 border-t border-white/8 flex justify-end gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={submitting}
-            className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting ? (
               <span className="flex items-center gap-2">

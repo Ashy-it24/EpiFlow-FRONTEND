@@ -21,23 +21,23 @@ export default function AssignEngineerModal({ block, engineers = [], onClose, on
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4"
+        className="bg-slate-900 border border-white/10 rounded-2xl shadow-2xl w-full max-w-md mx-4"
         onClick={(e) => e.stopPropagation()}
         style={{ animation: 'modalIn 0.2s ease-out' }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/8">
           <div>
-            <h2 className="font-bold text-gray-900">Assign Engineer</h2>
-            <p className="text-xs text-gray-500 mt-0.5">{block.blockName}</p>
+            <h2 className="font-bold text-white">Assign Engineer</h2>
+            <p className="text-xs text-slate-500 mt-0.5">{block.blockName}</p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-slate-300 transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -45,7 +45,7 @@ export default function AssignEngineerModal({ block, engineers = [], onClose, on
 
         {/* Content */}
         <div className="px-6 py-5 space-y-4">
-          <label className="block text-xs font-medium text-gray-600 mb-1">
+          <label className="block text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">
             Select Engineer
           </label>
           <div className="space-y-2 max-h-60 overflow-y-auto">
@@ -54,8 +54,8 @@ export default function AssignEngineerModal({ block, engineers = [], onClose, on
                 key={eng._id}
                 className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
                   selected === eng._id
-                    ? 'border-blue-400 bg-blue-50 ring-1 ring-blue-400'
-                    : 'border-gray-200 hover:bg-gray-50'
+                    ? 'border-blue-500/50 bg-blue-500/10'
+                    : 'border-white/8 hover:bg-slate-800/60 hover:border-white/15'
                 }`}
               >
                 <input
@@ -64,18 +64,18 @@ export default function AssignEngineerModal({ block, engineers = [], onClose, on
                   value={eng._id}
                   checked={selected === eng._id}
                   onChange={() => setSelected(eng._id)}
-                  className="accent-blue-600"
+                  className="accent-blue-500"
                 />
                 <div>
-                  <p className="text-sm font-medium text-gray-800">
+                  <p className="text-sm font-medium text-white">
                     {eng.displayName}
                   </p>
-                  <p className="text-xs text-gray-500">{eng.email}</p>
+                  <p className="text-xs text-slate-500">{eng.email}</p>
                 </div>
               </label>
             ))}
             {engineers.length === 0 && (
-              <p className="text-sm text-gray-400 text-center py-4">
+              <p className="text-sm text-slate-600 text-center py-4">
                 No engineers available
               </p>
             )}
@@ -83,17 +83,17 @@ export default function AssignEngineerModal({ block, engineers = [], onClose, on
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-gray-100 flex justify-end gap-3">
+        <div className="px-6 py-4 border-t border-white/8 flex justify-end gap-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 text-sm font-medium text-slate-400 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleSubmit}
             disabled={!selected || submitting}
-            className="px-5 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-5 py-2 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting ? 'Assigning…' : 'Assign'}
           </button>
